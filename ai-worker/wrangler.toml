@@ -1,0 +1,11 @@
+name = "it-request-router"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Only these origins may call the worker. Comma-separated, no trailing slash.
+ALLOWED_ORIGINS = "https://ghalamansour.github.io"
+
+# The API key is NOT here. It is set once, encrypted, with:
+#   npx wrangler secret put ANTHROPIC_API_KEY

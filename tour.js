@@ -179,6 +179,16 @@
     requestAnimationFrame(function () { ticking = false; place(); });
   }
 
+  /* The assistant may take a few seconds. Wait for its panel to
+     clear so the spotlight lands on the result, not the spinner. */
+  async function settle() {
+    var limit = Date.now() + 20000;
+    while (document.querySelector('#form .thinking') && Date.now() < limit) {
+      await new Promise(function (r) { setTimeout(r, 120); });
+    }
+    await frame();
+  }
+
   function resolve(sel) {
     return document.querySelector(sel) || document.getElementById('form');
   }
@@ -188,7 +198,7 @@
     if (n < 0 || n >= STEPS.length) return end();
     busy = true;
     var step = STEPS[n];
-    if (step.before) { step.before(); await frame(); }
+    if (step.before) { step.before(); await settle(); }
 
     at = n;
     target = resolve(step.sel);
