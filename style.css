@@ -875,3 +875,44 @@ header{animation-delay:60ms}
 .src.ai::before{background:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
 .src.warn{color:var(--amber)}
 .src.warn::before{background:var(--amber);box-shadow:0 0 0 3px rgba(180,83,9,.16)}
+
+/* ============================================================
+   Parallel review: IT and CI each hold their own lane, endorse
+   separately, and only meet at the joint decision.
+   ============================================================ */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s4)}
+.lane{font:inherit;text-align:left;cursor:pointer;display:grid;gap:2px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--s3) var(--s4);
+  transition:border-color var(--t-ui) var(--e-out),
+             box-shadow var(--t-ui) var(--e-out),
+             transform var(--t-tap) var(--e-out)}
+.lane:hover{border-color:var(--line-strong)}
+.lane:active{transform:translateY(1px)}
+.lane small{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted-fg)}
+.lane b{font-family:var(--font-head);font-size:15px;color:var(--ink);font-weight:500}
+.lane span{font-size:13px;color:var(--muted-fg)}
+.lane.on{border-color:var(--blue);box-shadow:var(--sh-ring)}
+.lane.ok{background:var(--green-50);border-color:var(--green)}
+.lane.ok span{color:var(--green-700);font-weight:600}
+.lane.ok span::before{content:"";display:inline-block;width:13px;height:13px;
+  margin-inline-end:5px;vertical-align:-2px;background:currentColor;
+  -webkit-mask:var(--icon-check) center/contain no-repeat;
+          mask:var(--icon-check) center/contain no-repeat}
+
+.endorsements{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s4)}
+.end{background:var(--green-50);border:1px solid var(--green);
+  border-radius:var(--r);padding:var(--s3) var(--s4)}
+.end small{display:block;font-family:var(--font-head);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--green-700)}
+.end b{display:block;font-family:var(--font-head);font-size:15px;
+  color:var(--ink);font-weight:500;margin:2px 0 6px}
+.end p{margin:2px 0;font-size:13.5px;color:var(--muted-fg);line-height:1.6}
+
+@media (max-width:560px){
+  .lanes,.endorsements{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .lane{transition:none}
+}

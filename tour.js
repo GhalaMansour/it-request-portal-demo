@@ -88,10 +88,22 @@
       body: 'Reporting asks for indicators, data source, users and refresh. An automation request would ask about steps, triggers and exceptions; a project about sponsor and dependencies.'
     },
     {
-      sel: '#form .notice',
-      title: 'IT and CI get a complete request',
-      body: 'Nothing arrives half-filled. Effort estimate and delivery owner are added here by IT — not guessed by the business when it submits.',
+      sel: '.lanes',
+      title: 'IT and CI review in parallel',
+      body: 'Each department gets its own lane and endorses separately. IT assesses effort, ownership and capacity; CI confirms the classification and controls. Neither waits for the other, and either can return the request on its own.',
       before: function () { fillForm(); clickPrimary(); }
+    },
+    {
+      sel: '.endorsements',
+      title: 'The two endorsements meet once',
+      body: 'The joint decision opens only after both lanes have endorsed. The approver reads the IT and CI endorsements side by side, and still decides — approve, defer, reject, or send the whole route back for reassessment.',
+      before: function () {
+        fillForm(); clickPrimary();                              /* IT endorses  */
+        var ci = document.querySelector('[data-lane="ci"]');
+        if (ci) ci.click();
+        fillForm(); clickPrimary();                              /* CI endorses  */
+        clickPrimary();                                          /* joint decision */
+      }
     },
     {
       sel: '.audit',
