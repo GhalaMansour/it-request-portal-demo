@@ -813,3 +813,14 @@ header{animation-delay:60ms}
   .tourhole::after{animation:none}
   .tourhole,.tourcard{transition:none}
 }
+
+/* Narrow screens: the step counter already states progress, so the
+   dots give way rather than pushing Back/Next out of the card. */
+@media(max-width:520px){
+  .tourcard{padding:var(--s4);width:min(370px,calc(100vw - 20px))}
+  .tourdots{display:none}
+  .tourcard .tourfoot{gap:var(--s1);margin-top:var(--s4)}
+  .tourcard button{padding:8px var(--s3)}
+  .tourcard h3{font-size:17px}
+  .tourcard p{font-size:14px}
+}
