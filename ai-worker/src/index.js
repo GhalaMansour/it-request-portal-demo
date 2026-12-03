@@ -18,7 +18,7 @@ import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
    latency; Opus is the better judge of an ambiguous request. */
 const MODEL = 'claude-opus-5-5';
 
-const MAX_BODY_BYTES = 4096;   // an intake form, not an essay
+const MAX_BODY_BYTES = 4096;   // a request form, not an essay
 const MAX_FIELD_CHARS = 600;
 
 const RouteSchema = z.object({

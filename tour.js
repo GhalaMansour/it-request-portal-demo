@@ -47,7 +47,7 @@
     {
       sel: '.cases',
       title: 'Three example requests',
-      body: 'Each one is a different kind of need. Pick one and the same request record follows it all the way from intake to acceptance.',
+      body: 'Each one is a different kind of need. Pick one and the same request record follows it all the way from submission to acceptance.',
       before: function () {
         var keep = window.confirm;
         window.confirm = function () { return true; };
@@ -59,7 +59,7 @@
     {
       sel: '.record',
       title: 'One record, one ID',
-      body: 'The request ID is created at intake. Every assessment, approval, delivery note and handover stays attached to this same record.'
+      body: 'The request ID is created the moment the form is submitted. Every assessment, approval, delivery note and handover stays attached to this same record.'
     },
     {
       sel: '.stepsbar',
@@ -68,7 +68,7 @@
     },
     {
       sel: '#form',
-      title: 'Intake is in business language',
+      title: 'The form is in business language',
       body: 'Need, benefit, owner, affected system. The requester never chooses L1, L2 or L3 — removing that choice is the point of the model.'
     },
     {
@@ -90,7 +90,7 @@
     {
       sel: '#form .notice',
       title: 'IT and CI get a complete request',
-      body: 'Nothing arrives half-filled. Effort estimate and delivery owner are added here by IT — not guessed by the business at intake.',
+      body: 'Nothing arrives half-filled. Effort estimate and delivery owner are added here by IT — not guessed by the business when it submits.',
       before: function () { fillForm(); clickPrimary(); }
     },
     {
