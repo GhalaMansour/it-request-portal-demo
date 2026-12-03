@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IT Request Portal | Johnson Controls Arabia</title>
+<meta name="description" content="Explore one intake and three IT delivery routes. A fictional interactive process proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="tour">
+  <details>
+    <summary>Demo tour · optional walkthrough</summary>
+    <div class="tourbody">
+      <div>
+        <b id="coachTitle"></b>
+        <p id="coach"></p>
+      </div>
+      <div>
+        <b>One record, different routes</b>
+        <p id="route"></p>
+        <p>Press Next after basic information. The assistant sends L1 directly to IT or opens the L2/L3 section for the business owner. Submit the completed details to IT and CI, then explore approval and delivery. Classification uses illustrative rules; no live AI or real requests.</p>
+      </div>
+    </div>
+  </details>
+  <span>Concept prototype · fictional examples</span>
+  <div class="cases" aria-label="Demo examples">
+    <button data-case="0"><small>SERVICE</small><b>Dashboard access</b><span>A routine permission request</span></button>
+    <button data-case="1"><small>DELIVERY</small><b>Sales dashboard</b><span>Additional reporting details before approval</span></button>
+    <button data-case="2"><small>PROJECT</small><b>Connect two systems</b><span>Project details before approval</span></button>
+  </div>
+</section>
+
+<header>
+  <a href="./" class="brand"><span class="company">JOHNSON CONTROLS ARABIA</span>IT Request Portal</a>
+</header>
+
+<main>
+
+<section class="intro">
+  <div>
+    <p class="eyebrow">IT Services</p>
+    <h1>Submit an IT Request</h1>
+    <p>Describe your business need. Track assessment, approval and delivery in one place.</p>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="tourstart" class="tourstart">Guided tour</button>
+  <button id="blueprint" aria-expanded="false">Process blueprint</button>
+</div>
+
+<section id="matrix" hidden>
+  <h2>The proposed operating model</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>L1 · IT request</th><th>L2 · Delivery project</th><th>L3 · Key project</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Intake</th><td colspan="3">Same entry form: need, benefit, system, business owner, requested date. The requester does not select a level.</td></tr>
+        <tr><th>Assessment</th><td colspan="3">On Next, the assistant proposes a route from the initial description. L1 goes directly to IT; L2/L3 open their additional sections for the requester. IT + CI review the completed submission. Technical effort is assessed by IT; 40+ hours is a review trigger, not automatic L3.</td></tr>
+        <tr><th>Details</th><td>No additional business questionnaire. IT verifies the service / access scope.</td><td>Scope, acceptance criteria, plus report indicators/data/users or automation steps/triggers/exceptions.</td><td>Business case, affected areas, sponsor, dependencies and outcomes. IT assigns the project manager during review.</td></tr>
+        <tr><th>Approval</th><td>Service owner; data owner for access. Standard pre-authorized items may use delegated rules.</td><td>Business owner + IT capacity owner; CI confirms governance route.</td><td>Sponsor + IT + CI; additional risk/finance review when applicable.</td></tr>
+        <tr><th>Execution</th><td>Service queue</td><td>Delivery backlog</td><td>Project workspace</td></tr>
+        <tr><th>Handover</th><td>Fulfilment evidence + requester verification</td><td>Test evidence + business acceptance + support owner</td><td>Milestone acceptance + operational readiness + support + benefit review</td></tr>
+        <tr><th>Visibility</th><td colspan="3">One request record and shared portfolio view. Execution can stay in different tools, linked by the same ID. Visibility must follow access rights, not expose every request to everyone.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Proposed roles and controls for discussion. Urgent incidents retain the existing incident route. A material scope or level change keeps the request ID and history, and invalidates affected approvals.</p>
+</section>
+
+<section class="workspace">
+  <div class="record">
+    <div>
+      <span id="rid"></span>
+      <h2 id="rtitle"></h2>
+    </div>
+    <span id="status" class="tag"></span>
+  </div>
+  <div class="stepsbar"><ol id="steps"></ol></div>
+  <div class="canvas">
+    <article>
+      <div id="role" class="eyebrow"></div>
+      <h2 id="heading"></h2>
+      <div id="form"></div>
+      <p id="error" role="alert"></p>
+      <div id="actions" class="actions"></div>
+      <details class="audit">
+        <summary>Decision history</summary>
+        <ul id="history"></ul>
+      </details>
+    </article>
+  </div>
+</section>
+
+<footer>Johnson Controls Arabia · IT Request Portal</footer>
+
+</main>
+
+<script src="app.js"></script>
+<script src="tour.js"></script>
+<script>
+/* Motion layer. Watches the DOM app.js renders and plays entrance
+   choreography. Adds no behaviour and never gates state on an
+   animation event, so rapid clicks stay correct. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var form    = document.getElementById('form');
+  var steps   = document.getElementById('steps');
+  var actions = document.getElementById('actions');
+  var errorEl = document.getElementById('error');
+  var statusEl= document.getElementById('status');
+  var matrix  = document.getElementById('matrix');
+  var card    = document.querySelector('.workspace article');
+  var bar     = document.querySelector('.stepsbar');
+  if (!form || !steps || !bar || !card) return;
+
+  /* Re-trigger a CSS animation on a persistent element. */
+  function replay(el, cls) {
+    if (!el || reduce.matches) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;            /* force style flush */
+    el.classList.add(cls);
+  }
+
+  function staggerFields() {
+    if (reduce.matches) return;
+    var kids = form.children, delay = 0;
+    for (var i = 0; i < kids.length; i++) {
+      kids[i].style.setProperty('--d', delay + 'ms');
+      kids[i].classList.add('enter');
+      delay += 45;
+    }
+  }
+
+  function trackProgress() {
+    var items = steps.children;
+    if (!items.length) { bar.style.setProperty('--progress', 0); return; }
+    var at = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].classList.contains('active')) { at = i; break; }
+    }
+    var ratio = items.length < 2 ? 1 : at / (items.length - 1);
+    bar.style.setProperty('--progress', ratio.toFixed(4));
+  }
+
+  var queued = null;
+  function paint() {
+    if (queued) cancelAnimationFrame(queued);
+    queued = requestAnimationFrame(function () {
+      queued = null;
+      staggerFields();
+      replay(card, 'stepin');
+      trackProgress();
+    });
+  }
+
+  /* childList only: our own class/style writes are attribute
+     mutations, so they cannot retrigger these observers. */
+  new MutationObserver(paint).observe(form, { childList: true });
+  new MutationObserver(trackProgress).observe(steps, { childList: true });
+  new MutationObserver(function () { replay(card, 'stepin'); })
+    .observe(actions, { childList: true });
+
+  new MutationObserver(function () {
+    if (errorEl.textContent.trim()) replay(errorEl, 'shake');
+    else errorEl.classList.remove('shake');
+  }).observe(errorEl, { childList: true, characterData: true, subtree: true });
+
+  new MutationObserver(function () {
+    if (statusEl.textContent.trim()) replay(statusEl, 'pop');
+  }).observe(statusEl, { childList: true, characterData: true, subtree: true });
+
+  if (matrix) {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].attributeName === 'hidden' && !matrix.hidden) {
+          replay(matrix, 'reveal');
+        }
+      }
+    }).observe(matrix, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* app.js has already rendered once by now. */
+  paint();
+})();
+</script>
+</body>
+</html>
