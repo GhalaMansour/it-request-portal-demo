@@ -11,7 +11,7 @@
    ============================================================ */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { z } from 'zod';
+import { z } from 'zod/v4';   // the SDK's zodOutputFormat helper reads zod v4 internals
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
 /* Change to 'claude-haiku-5-5' for ~40x lower cost and lower
@@ -145,9 +145,9 @@ export default {
     } catch (err) {
       if (err instanceof Anthropic.RateLimitError)     return json({ error: 'rate_limited' }, 429, cors);
       if (err instanceof Anthropic.AuthenticationError) return json({ error: 'auth_failed' }, 502, cors);
-      if (err instanceof Anthropic.APIStatusError)      return json({ error: 'upstream_error' }, 502, cors);
       if (err instanceof Anthropic.APIConnectionError)  return json({ error: 'upstream_unreachable' }, 504, cors);
-      return json({ error: 'unexpected' }, 500, cors);
+      if (err instanceof Anthropic.APIError)            return json({ error: 'upstream_error', detail: String(err && err.message || err).slice(0, 300) }, 502, cors);
+      return json({ error: 'unexpected', detail: String(err && err.message || err).slice(0, 300) }, 500, cors);
     }
   }
 };

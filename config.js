@@ -11,5 +11,5 @@
    repository. The key lives only in the worker's secrets.
    ============================================================ */
 window.DEMO_CONFIG = {
-  aiEndpoint: ""
+  aiEndpoint: "https://it-request-router.ghalamansour.workers.dev"
 };
